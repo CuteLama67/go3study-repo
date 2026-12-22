@@ -1,15 +1,34 @@
 package main
 
 import (
+	"context"
 	"fmt"
-	"go3study/feature"
-	"go3study/feature2"
 	"go3study/feature_postgres/simple_connection"
+	"go3study/feature_postgres/simple_connection/simple_sql"
 )
 
 func main() {
-	fmt.Println("Hello World")
-	feature.Feature1()
-	feature2.Feature2()
-	simple_connection.CheckConnection()
+	ctx := context.Background()
+	conn, err := simple_connection.CreateConnection(ctx)
+	if err != nil {
+		panic(err)
+	}
+
+	if err := simple_sql.CreateTable(ctx, conn); err != nil {
+		panic(err)
+	}
+
+	// if err := simple_sql.InsertRow(ctx, conn, "Dinner", "need to eat", false, time.Now()); err != nil {
+	// 	panic(err)
+	// }
+
+	// if err := simple_sql.UpdateRow(ctx, conn, 3); err != nil {
+	// 	panic(err)
+	// }
+
+	if err := simple_sql.DeleteRow(ctx, conn, 1); err != nil {
+		panic(err)
+	}
+
+	fmt.Println("Succed")
 }
